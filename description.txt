@@ -9,3 +9,8 @@ Adds:
  Same as the Arena Builder, but it also adds background walls to the entire arena. Torches not included.
  - Full Arena Builder
  Combines the effects of the other Arena Builders.
+
+Changelog
+v0.2:
+ - Add icon_small.png
+ - Optimize an absurd amount

@@ -11,3 +11,10 @@ Adds:
  [*]Full Arena Builder
  Combines the effects of the other Arena Builders.
 [/list]
+
+Changelog
+v0.2:
+[list]
+ [*] Add icon_small.png
+ [*] Optimize an absurd amount
+[/list]
