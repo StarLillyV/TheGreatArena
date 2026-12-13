@@ -33,7 +33,7 @@ namespace TheGreatArena.Content.Items
             return true;
         }
 
-        new internal static void HandleBuilding(int targetY, int width)
+        internal static new void HandleBuilding(int targetY, int width)
         {
             for (int y = 0; y <= targetY; y++)
             {
@@ -45,7 +45,7 @@ namespace TheGreatArena.Content.Items
             }
         }
 
-        new internal static void ClearRow(int y, int width)
+        internal static new void ClearRow(int y, int width)
         {
             for (int x = 0; x < width; x++)
             {

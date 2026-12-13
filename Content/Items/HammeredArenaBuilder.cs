@@ -32,16 +32,14 @@ namespace TheGreatArena.Content.Items
             return true;
         }
 
-        new internal static void HandleBuilding(int targetY, int width)
+        internal static new void HandleBuilding(int targetY, int width)
         {
             for (int y = 0; y <= targetY; y++)
             {
                 ClearRow(y, width);
-                if (y % 100 == 0 && y != 0)
-                {
-                    PlaceRow(y, width);
-                    HammerRow(y, width);
-                }
+                if (y % 100 != 0 || y == 0) continue;
+                PlaceRow(y, width);
+                HammerRow(y, width);
             }
         }
 
