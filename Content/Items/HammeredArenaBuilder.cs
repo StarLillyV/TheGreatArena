@@ -16,18 +16,16 @@ namespace TheGreatArena.Content.Items
 
         public override bool? UseItem(Player player)
         {
-            if (player.whoAmI == Main.myPlayer && !player.noBuilding)
+            if (player.whoAmI != Main.myPlayer || player.noBuilding) return true;
+            int targetY = Player.tileTargetY;
+            int width = Main.maxTilesX;
+            if (Main.netMode == NetmodeID.SinglePlayer)
             {
-                int targetY = Player.tileTargetY;
-                int width = Main.maxTilesX;
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    HandleBuilding(targetY, width);
-                }
-                else
-                {
-                    SendPacket(targetY, width);
-                }
+                HandleBuilding(targetY, width);
+            }
+            else
+            {
+                SendPacket(targetY, width);
             }
             return true;
         }

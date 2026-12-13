@@ -17,18 +17,16 @@ namespace TheGreatArena.Content.Items
 
         public override bool? UseItem(Player player)
         {
-            if (player.whoAmI == Main.myPlayer && !player.noBuilding)
+            if (player.whoAmI != Main.myPlayer || player.noBuilding) return true;
+            int targetY = Player.tileTargetY;
+            int width = Main.maxTilesX;
+            if (Main.netMode == NetmodeID.SinglePlayer)
             {
-                int targetY = Player.tileTargetY;
-                int width = Main.maxTilesX;
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    HandleBuilding(targetY, width);
-                }
-                else
-                {
-                    SendPacket(targetY, width);
-                }
+                HandleBuilding(targetY, width);
+            }
+            else
+            {
+                SendPacket(targetY, width);
             }
             return true;
         }
@@ -49,10 +47,23 @@ namespace TheGreatArena.Content.Items
         {
             for (int x = 0; x < width; x++)
             {
-                Point16 tl = Terraria.ObjectData.TileObjectData.TopLeft(x, y);
-                Chest.DestroyChestDirect(tl.X, tl.Y, Chest.FindChest(tl.X, tl.Y));
-                WorldGen.KillTile(x, y, noItem: true);
                 WorldGen.ConvertWall(x, y, WallID.GrayBrick);
+                Tile tile = Main.tile[x, y];
+                if (!tile.HasTile)
+                {
+                    continue;
+                }
+
+                if (Terraria.ObjectData.TileObjectData.GetTileData(tile) != null)
+                {
+                    Point16 tl = Terraria.ObjectData.TileObjectData.TopLeft(x, y);
+                    int chestIndex = Chest.FindChest(tl.X, tl.Y);
+                    if (chestIndex != -1)
+                    {
+                        Chest.DestroyChestDirect(tl.X, tl.Y, chestIndex);
+                    }
+                }
+                tile.ClearTile();
             }
         }
 

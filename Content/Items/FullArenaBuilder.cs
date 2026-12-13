@@ -1,11 +1,10 @@
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace TheGreatArena.Content.Items
 {
-    public class FullArenaBuilder : ArenaBuilder
+    public class FullArenaBuilder : WalledArenaBuilder
     {
         public override void AddRecipes()
         {
@@ -30,18 +29,16 @@ namespace TheGreatArena.Content.Items
 
         public override bool? UseItem(Player player)
         {
-            if (player.whoAmI == Main.myPlayer && !player.noBuilding)
+            if (player.whoAmI != Main.myPlayer || player.noBuilding) return true;
+            int targetY = Player.tileTargetY;
+            int width = Main.maxTilesX;
+            if (Main.netMode == NetmodeID.SinglePlayer)
             {
-                int targetY = Player.tileTargetY;
-                int width = Main.maxTilesX;
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    HandleBuilding(targetY, width);
-                }
-                else
-                {
-                    SendPacket(targetY, width);
-                }
+                HandleBuilding(targetY, width);
+            }
+            else
+            {
+                SendPacket(targetY, width);
             }
             return true;
         }
@@ -51,22 +48,9 @@ namespace TheGreatArena.Content.Items
             for (int y = 0; y <= targetY; y++)
             {
                 ClearRow(y, width);
-                if (y % 100 == 0 && y != 0)
-                {
-                    PlaceRow(y, width);
-                    HammerRow(y, width);
-                }
-            }
-        }
-
-        internal static new void ClearRow(int y, int width)
-        {
-            for (int x = 0; x < width; x++)
-            {
-                Point16 tl = Terraria.ObjectData.TileObjectData.TopLeft(x, y);
-                Chest.DestroyChestDirect(tl.X, tl.Y, Chest.FindChest(tl.X, tl.Y));
-                WorldGen.KillTile(x, y, noItem: true);
-                WorldGen.ConvertWall(x, y, WallID.GrayBrick);
+                if (y % 100 != 0 || y == 0) continue;
+                PlaceRow(y, width);
+                HammerRow(y, width);
             }
         }
 

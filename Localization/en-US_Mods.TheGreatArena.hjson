@@ -6,7 +6,7 @@ Items: {
 			This item will COMPLETELY DESTROY any blocks in the area of effect. Use with extreme caution.
 			Creates an arena across the entire world, with platforms every 100 blocks vertically.
 			Goes from the top of the world to the block that you clicked on.
-			Expect immense amounts of lag, especially on large worlds and when making tall arenas.
+			Expect a bit of lag, especially when making tall arenas on large worlds.
 			'''
 		DisplayName: Arena Builder
 	}
@@ -20,7 +20,7 @@ Items: {
 			Creates an arena across the entire world, with platforms every 100 blocks vertically.
 			Goes from the top of the world to the block that you clicked on.
 			All platforms are hammered.
-			Expect immense amounts of lag, especially on large worlds and when making tall arenas.
+			Expect a bit of lag, especially when making tall arenas on large worlds.
 			'''
 	}
 
@@ -34,7 +34,7 @@ Items: {
 			Goes from the top of the world to the block that you clicked on.
 			All platforms are hammered.
 			The background is filled with walls. Torches not included.
-			Expect immense amounts of lag, especially on large worlds and when making tall arenas.
+			Expect a bit of lag, especially when making tall arenas on large worlds.
 			'''
 	}
 
@@ -47,7 +47,7 @@ Items: {
 			Creates an arena across the entire world, with platforms every 100 blocks vertically.
 			Goes from the top of the world to the block that you clicked on.
 			The background is filled with walls. Torches not included.
-			Expect immense amounts of lag, especially on large worlds and when making tall arenas.
+			Expect a bit of lag, especially when making tall arenas on large worlds.
 			'''
 	}
 }
